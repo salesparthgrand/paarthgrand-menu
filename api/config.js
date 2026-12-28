@@ -2,7 +2,7 @@
  * Vercel Serverless Function: /api/config
  * Stores and retrieves the Paarth Grand menu config in Upstash Redis.
  *
- * Required Environment Variables (auto-added when you connect Upstash Redis in Vercel):
+ * Required Environment Variables in Vercel:
  *   - UPSTASH_REDIS_REST_URL
  *   - UPSTASH_REDIS_REST_TOKEN
  */
@@ -10,8 +10,10 @@
 const REDIS_KEY = "paarth_grand_menu_config";
 
 module.exports = async function handler(req, res) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  // Remove any trailing slash from the Upstash URL
+  const rawUrl = process.env.UPSTASH_REDIS_REST_URL || "";
+  const url = rawUrl.replace(/\/+$/, "");
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || "";
 
   // Prevent caching so all guest phones always get the latest menu
   res.setHeader("Cache-Control", "no-store, max-age=0");
@@ -30,7 +32,8 @@ module.exports = async function handler(req, res) {
       });
 
       if (!response.ok) {
-        return res.status(502).json({ error: "Failed to read from Redis." });
+        const text = await response.text().catch(() => "");
+        return res.status(502).json({ error: `Failed to read from Redis: ${text || response.status}` });
       }
 
       const data = await response.json();
@@ -50,17 +53,19 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: "Invalid menu config payload." });
       }
 
-      const response = await fetch(`${url}/set/${REDIS_KEY}`, {
+      // Use Upstash's standard command array format for reliable writes
+      const response = await fetch(url, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(JSON.stringify(body))
+        body: JSON.stringify(["SET", REDIS_KEY, JSON.stringify(body)])
       });
 
       if (!response.ok) {
-        return res.status(502).json({ error: "Failed to write to Redis." });
+        const text = await response.text().catch(() => "");
+        return res.status(502).json({ error: `Failed to write to Redis: ${text || response.status}` });
       }
 
       return res.status(200).json({ ok: true, savedAt: new Date().toISOString() });
@@ -70,6 +75,6 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: `Method ${req.method} Not Allowed` });
   } catch (err) {
     console.error("API /api/config error:", err);
-    return res.status(500).json({ error: "Internal server error." });
+    return res.status(500).json({ error: err.message || "Internal server error." });
   }
-}
+};
