@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-sunset="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Paarth Grand — Menu &amp; Room Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --bg-grad: linear-gradient(180deg, #f8fafd 0%, #eef3f9 100%);
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --surface-glass: rgba(255, 255, 255, 0.92);
+      --ink: #09111e;
+      --ink-soft: #1e3352;
+      --muted: #526784;
+      --line: rgba(29, 111, 232, 0.18);
+      --line-strong: rgba(29, 111, 232, 0.34);
+      --accent: #1d6fe8;
+      --accent-mid: #2b86ff;
+      --accent-dark: #09111e;
+      --accent-glow: rgba(132, 204, 22, 0.24);
+      --gold: #65a30d;
+      --gold-light: #84cc16;
+      --veg: #16a34a;
+      --danger: #dc2626;
+      --header-bg: rgba(9, 17, 30, 0.96);
+      --header-ink: #f8fafc;
+      --cart-bg: rgba(9, 17, 30, 0.97);
+      --scroll-t: 0;
+      --sunset-p: 0;
+      --sunset-amber: rgba(255, 158, 68, calc(0.06 + var(--scroll-t) * 0.28));
+      --sunset-coral: rgba(255, 94, 98, calc(0.03 + var(--scroll-t) * 0.2));
+      --sunset-rose: rgba(201, 75, 122, calc(var(--scroll-t) * 0.16));
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-xs: 0 2px 8px rgba(9, 17, 30, 0.05);
+      --shadow-sm: 0 8px 24px rgba(9, 17, 30, 0.08);
+      --shadow-deep: 0 24px 60px rgba(4, 7, 13, 0.45);
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-grad: linear-gradient(180deg, #f8fafd 0%, #eef3f9 100%);
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --surface-glass: rgba(255, 255, 255, 0.94);
+      --ink: #09111e;
+      --ink-soft: #1e3352;
+      --muted: #526784;
+      --line: rgba(29, 111, 232, 0.18);
+      --line-strong: rgba(29, 111, 232, 0.34);
+      --accent: #1d6fe8;
+      --accent-mid: #2b86ff;
+      --gold: #65a30d;
+      --gold-light: #84cc16;
+      --header-bg: rgba(9, 17, 30, 0.96);
+      --cart-bg: rgba(9, 17, 30, 0.97);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #05080f;
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(29, 111, 232, 0.2), transparent 55%), #05080f;
+      --surface: #0b1220;
+      --surface-soft: #121d33;
+      --surface-glass: rgba(11, 18, 32, 0.94);
+      --ink: #eef6ff;
+      --ink-soft: #c5daf2;
+      --muted: #86a3c7;
+      --line: rgba(56, 189, 248, 0.22);
+      --line-strong: rgba(56, 189, 248, 0.42);
+      --accent: #2563eb;
+      --accent-mid: #3b82f6;
+      --gold: #84cc16;
+      --gold-light: #a3e635;
+      --header-bg: rgba(4, 7, 13, 0.96);
+      --cart-bg: rgba(4, 7, 13, 0.98);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.25s ease;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 60;
+      pointer-events: none;
+      transform-origin: left center;
+      transform: scaleX(var(--scroll-t, 0));
+      background: linear-gradient(90deg, #2563eb 0%, #84cc16 34%, #ff9e44 68%, #ff5e62 88%, #c94b7a 100%);
+      box-shadow: 0 0 12px rgba(255, 158, 68, 0.6);
+      transition: transform 0.08s linear;
+    }
+    html[data-sunset="off"] .scroll-progress-bar {
+      background: linear-gradient(90deg, #2563eb 0%, #38bdf8 55%, #84cc16 100%);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Ambient Orbs + Sunset Horizon + Overlay */
+    .ambient-3d {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(68px);
+      opacity: 0.34;
+      animation: floatOrb 24s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 340px; height: 340px; top: -80px; left: -60px; background: radial-gradient(circle, rgba(37, 99, 235, 0.32), transparent 70%); }
+    .orb-2 { width: 420px; height: 420px; top: 34%; right: -120px; background: radial-gradient(circle, rgba(132, 204, 22, 0.24), transparent 70%); animation-delay: -6s; }
+    .orb-3 { width: 320px; height: 320px; bottom: 8%; left: 16%; background: radial-gradient(circle, rgba(56, 189, 248, 0.24), transparent 70%); animation-delay: -12s; }
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(24px, -18px, 0) scale(1.05); }
+      100% { transform: translate3d(-16px, 16px, 0) scale(0.96); }
+    }
+
+    .sunset-horizon {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: calc(0.14 + var(--scroll-t) * 0.72);
+      background:
+        radial-gradient(ellipse 115% 58% at 50% calc(108% - var(--scroll-t) * 28%), rgba(251, 146, 60, calc(0.1 + var(--scroll-t) * 0.22)), transparent 62%),
+        radial-gradient(ellipse 92% 44% at 82% calc(92% - var(--scroll-t) * 44%), rgba(244, 63, 94, calc(var(--scroll-t) * 0.14)), transparent 60%),
+        radial-gradient(ellipse 80% 38% at 18% calc(84% - var(--scroll-t) * 34%), rgba(132, 204, 22, calc(0.05 + var(--scroll-t) * 0.14)), transparent 58%);
+    }
+    #sunsetOverlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      will-change: opacity;
+      background:
+        radial-gradient(ellipse 130% 62% at 50% calc(106% - var(--sunset-p, 0) * 38%), rgba(255, 158, 68, 0.28), rgba(255, 94, 98, 0.18) 45%, transparent 74%),
+        radial-gradient(ellipse 88% 48% at 86% calc(84% - var(--sunset-p, 0) * 48%), rgba(201, 75, 122, 0.22), transparent 64%),
+        linear-gradient(180deg, rgba(12, 20, 36, 0) 30%, rgba(255, 158, 68, 0.12) 76%, rgba(201, 75, 122, 0.18) 95%, rgba(132, 204, 22, 0.1) 100%);
+      mix-blend-mode: screen;
+    }
+    html[data-sunset="off"] #sunsetOverlay,
+    html[data-sunset="off"] .sunset-horizon { opacity: 0 !important; }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--header-ink);
+      border-bottom: 1px solid rgba(59, 130, 246, 0.36);
+      box-shadow: 0 12px 32px rgba(4, 7, 13, 0.35), 0 1px 0 var(--sunset-amber);
+      transition: padding 0.24s ease, border-color 0.24s ease;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar.scrolled .topbar-inner { padding: 8px 18px; }
+    .topbar.scrolled .brand-logo-frame { height: 40px; min-width: 78px; }
+    .topbar.scrolled .brand-text p { display: none; }
+
+    .brand-trigger { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; min-width: 0; }
+    .brand-logo-frame {
+      height: 46px; min-width: 88px; max-width: 170px; padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff 0%, #eaf3ff 100%);
+      border: 1px solid rgba(132, 204, 22, 0.65);
+      display: inline-flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; transition: height 0.24s ease;
+    }
+    .brand-logo-frame img { max-height: 100%; max-width: 100%; object-fit: contain; display: block; }
+    .brand-monogram { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: 0.14em; color: #09111e; }
+    .brand-text { min-width: 0; }
+    .brand-text h1 { margin: 0; font-family: var(--font-display); font-size: 25px; font-weight: 700; line-height: 1.02; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f8fafc; }
+    .brand-text p { margin: 2px 0 0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9ec5f0; }
+
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700;
+      border: 1px solid rgba(148, 197, 255, 0.26);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc; cursor: pointer; text-decoration: none; white-space: nowrap;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .pill:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(132, 204, 22, 0.65); transform: translateY(-1px); }
+    .pill.gold { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%); color: #061207; border-color: rgba(217, 249, 157, 0.65); }
+    .pill.sunset-toggle.active { background: linear-gradient(135deg, rgba(251, 146, 60, 0.28) 0%, rgba(132, 204, 22, 0.22) 100%); border-color: rgba(251, 146, 60, 0.85); color: #ffedd5; }
+    .pill.sunset-toggle.paused { opacity: 0.68; border-color: rgba(148, 163, 184, 0.35); background: rgba(15, 23, 42, 0.45); color: #cbd5e1; }
+    .pill.hidden { display: none !important; }
+
+    .container { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 22px 18px 140px; }
+
+    /* Hero */
+    .hero-banner {
+      position: relative; border-radius: var(--radius-xl); padding: 28px; margin-bottom: 18px;
+      background:
+        radial-gradient(circle at var(--hx, 88%) var(--hy, 18%), rgba(56, 189, 248, 0.28), transparent 48%),
+        radial-gradient(circle at 86% 88%, var(--sunset-amber), transparent 54%),
+        linear-gradient(135deg, #09111e 0%, #10213d 56%, #1d6fe8 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(132, 204, 22, 0.42);
+      box-shadow: 0 22px 48px rgba(9, 17, 30, 0.22), 0 0 32px var(--sunset-amber);
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      transform-style: preserve-3d; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); overflow: hidden;
+    }
+    .hero-copy { transform: translateZ(20px); max-width: 560px; }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #a3e635; margin-bottom: 6px; }
+    .hero-title { margin: 0; font-family: var(--font-display); font-size: clamp(30px, 4.4vw, 44px); font-weight: 700; line-height: 1.06; }
+    .hero-sub { margin: 8px 0 0; font-size: 13.5px; color: rgba(238, 246, 255, 0.88); line-height: 1.5; }
+    .hero-chips { display: flex; gap: 8px; flex-wrap: wrap; transform: translateZ(26px); }
+    .hero-chip { font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(163, 230, 53, 0.35); color: #eef6ff; }
+
+    /* Info Strip */
+    .status-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .info-card {
+      position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 15px 17px; box-shadow: var(--shadow-sm); transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.22s ease, background-color 0.25s ease; overflow: hidden;
+    }
+    .info-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent-mid), var(--gold-light)); }
+    .info-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 5px; }
+    .info-value { font-size: 14.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .info-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .mini-btn { padding: 3px 9px; font-size: 10.5px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-soft); color: var(--ink); cursor: pointer; font-weight: 700; }
+    .mini-btn:hover { background: var(--accent-mid); color: #fff; border-color: var(--accent-mid); }
+
+    /* Controls & Categories */
+    .controls-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .search-wrap { position: relative; flex: 1 1 260px; }
+    .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
+    .search-input {
+      width: 100%; padding: 12px 16px 12px 40px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--surface); font-family: var(--font-body); font-size: 14px; color: var(--ink); outline: none; box-shadow: var(--shadow-xs);
+    }
+    .search-input:focus { border-color: var(--gold-light); box-shadow: 0 0 0 4px var(--accent-glow); }
+
+    .cat-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; margin-bottom: 18px; scrollbar-width: thin; }
+    .cat-tab {
+      white-space: nowrap; padding: 9px 15px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--surface); color: var(--ink-soft); font-family: var(--font-body); font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .cat-tab.active { background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 100%); color: #ffffff; border-color: transparent; }
+
+    /* Dish Cards */
+    .category-section { margin-bottom: 32px; }
+    .category-title {
+      font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--ink);
+      margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line-strong);
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+    }
+    .category-count { font-family: var(--font-body); font-size: 10.5px; color: var(--muted); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: var(--surface); padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .dish-card {
+      position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 16px 17px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      transform-style: preserve-3d; will-change: transform, opacity; box-shadow: var(--shadow-sm);
+      opacity: 0;
+      transform: perspective(900px) translateY(22px) rotateX(8deg) scale(0.97);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, border-color 0.2s ease, background-color 0.25s ease;
+    }
+    .dish-card.in-view {
+      opacity: 1;
+      transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+    }
+    .dish-card.is-tilting {
+      transition: transform 0.06s linear, border-color 0.2s ease, background-color 0.25s ease;
+    }
+    .dish-card::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(250px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.16), var(--sunset-amber) 45%, transparent 72%);
+      opacity: 0; transition: opacity 0.22s ease;
+    }
+    .dish-card:hover::after,
+    .dish-card.is-tilting::after { opacity: 1; }
+    .dish-card.unavailable { opacity: 0.56 !important; background: var(--surface-soft); }
+    .dish-card.unavailable::after { display: none; }
+
+    .dish-info { min-width: 0; flex: 1; transform: translateZ(12px); }
+    .dish-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+    .veg-icon { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--veg); flex-shrink: 0; }
+    .veg-icon::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--veg); }
+    .tag { font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; }
+    .tag-spicy { background: rgba(220, 38, 38, 0.14); color: #dc2626; }
+    .tag-mild { background: rgba(101, 163, 13, 0.15); color: #4d7c0f; }
+    .tag-jain { background: rgba(29, 111, 232, 0.14); color: #1d6fe8; }
+    .tag-off { background: rgba(220, 38, 38, 0.18); color: #dc2626; }
+    html[data-theme="dark"] .tag-spicy { color: #fca5a5; background: rgba(248, 113, 113, 0.18); }
+    html[data-theme="dark"] .tag-mild { color: #bef264; background: rgba(163, 230, 53, 0.18); }
+    html[data-theme="dark"] .tag-jain { color: #7dd3fc; background: rgba(56, 189, 248, 0.18); }
+
+    .dish-name { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 3px; line-height: 1.28; }
+    .dish-desc { font-size: 12px; color: var(--muted); line-height: 1.38; margin: 0 0 5px; }
+    .dish-bottom { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .dish-price { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--gold); line-height: 1; }
+    .dish-meta { font-size: 10.5px; color: var(--muted); }
+
+    /* Recessed Capsule Pill-Stepper (- [qty] +) */
+    .qty-box {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: linear-gradient(180deg, #101b2e 0%, #09101c 100%);
+      border: 1px solid rgba(148, 197, 255, 0.28); border-radius: 999px; padding: 4px 6px;
+      flex-shrink: 0; transform: translateZ(18px);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.48), 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+    .qty-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: none; font-size: 18px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+    }
+    .qty-btn.minus-btn { background: #475569; color: #e2e8f0; }
+    .qty-btn.minus-btn.is-zero { background: #334155; color: #94a3b8; opacity: 0.78; cursor: not-allowed; }
+    .qty-btn.plus-btn {
+      background: linear-gradient(145deg, #60a5fa 0%, #2563eb 52%, #65a30d 100%);
+      color: #ffffff; box-shadow: 0 4px 0 #091326, 0 8px 16px rgba(37, 99, 235, 0.38);
+    }
+    .qty-btn.plus-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #091326; }
+    .qty-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .qty-val { min-width: 22px; text-align: center; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; color: #f8fafc; }
+
+    /* Bottom Cart Bar */
+    .cart-bar {
+      position: fixed; left: 14px; right: 14px; bottom: max(12px, env(safe-area-inset-bottom));
+      max-width: 1140px; margin: 0 auto; z-index: 45;
+      background: var(--cart-bg); backdrop-filter: blur(16px); color: #fff;
+      border: 1px solid rgba(132, 204, 22, 0.34); border-radius: 999px;
+      padding: 10px 12px 10px 20px; box-shadow: var(--shadow-deep);
+    }
+    .cart-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .cart-summary { cursor: pointer; min-width: 0; }
+    .cart-summary strong { font-family: var(--font-display); font-size: 20px; font-weight: 700; display: block; line-height: 1.08; }
+    .cart-summary span { font-size: 11.5px; color: #9ec5f0; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wa-btn {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #061207; border: none; border-radius: 999px; padding: 11px 22px;
+      font-family: var(--font-body); font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 4px 0 #3f6212, 0 10px 20px rgba(132, 204, 22, 0.28);
+    }
+    .wa-btn:disabled { background: #475569; color: #cbd5e1; box-shadow: none; cursor: not-allowed; }
+
+    /* Drawer & Modal */
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed; inset: 0; z-index: 70; background: rgba(3, 7, 15, 0.72);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .drawer-backdrop { align-items: flex-end; padding: 0; }
+    .drawer-backdrop.open, .modal-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%; max-width: 600px; max-height: 86vh; overflow-y: auto;
+      background: var(--surface); color: var(--ink); border-radius: 26px 26px 0 0;
+      border: 1px solid var(--line-strong); border-bottom: none; padding: 14px 22px max(22px, env(safe-area-inset-bottom));
+    }
+    .modal {
+      width: 100%; max-width: 820px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); color: var(--ink); border-radius: var(--radius-xl);
+      padding: 22px; border: 1px solid var(--line-strong);
+    }
+    .drawer-handle { width: 44px; height: 4px; border-radius: 999px; background: var(--line-strong); margin: 0 auto 14px; }
+    .drawer-head, .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .drawer-head h2, .modal-head h2 { margin: 0; font-family: var(--font-display); font-size: 26px; }
+    .drawer-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+    .drawer-totals { margin: 14px 0; padding: 12px 14px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--line); font-size: 13.5px; }
+    .drawer-row { display: flex; justify-content: space-between; margin: 5px 0; }
+    .drawer-row.grand { font-family: var(--font-display); font-size: 22px; font-weight: 700; border-top: 1px solid var(--line-strong); padding-top: 8px; margin-top: 8px; }
+    .notes-input { width: 100%; min-height: 68px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-soft); color: var(--ink); font-family: var(--font-body); font-size: 13.5px; padding: 10px 12px; resize: vertical; margin-bottom: 14px; }
+
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line-strong); font-family: var(--font-body); font-size: 13.5px; background: var(--surface-soft); color: var(--ink); }
+    .btn, .close-btn { padding: 9px 15px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-soft); color: var(--ink); font-family: var(--font-body); font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    .btn.primary { background: var(--accent-mid); color: #fff; border-color: var(--accent-mid); }
+    .btn.danger { background: rgba(220, 38, 38, 0.16); color: var(--danger); border-color: rgba(220, 38, 38, 0.35); }
+    .admin-item-row { display: grid; grid-template-columns: 1fr 86px 120px 68px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+
+    .toast {
+      position: fixed; top: 76px; right: 16px; z-index: 100; background: #09111e; color: #f8fafc;
+      border: 1px solid rgba(132, 204, 22, 0.55); padding: 10px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; opacity: 0; transform: translateY(-8px); transition: all 0.22s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      .container { padding: 14px 12px 136px; }
+      .hero-banner { padding: 20px 18px; border-radius: 20px; }
+      .brand-text h1 { font-size: 20px; }
+      .pill .label-hide-sm { display: none; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb { animation: none; transform: none !important; }
+      .dish-card,
+      .dish-card.in-view { opacity: 1; transform: none !important; transition: none !important; }
+      .info-card,
+      .hero-banner { transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-3d" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="sunset-horizon" id="sunsetHorizon" aria-hidden="true"></div>
+  <div id="sunsetOverlay" aria-hidden="true"></div>
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-trigger" id="brandTrigger" title="Tap 5 times for Admin">
+        <div class="brand-logo-frame">
+          <span class="brand-monogram" id="brandMonogram">PG</span>
+          <img id="brandLogoImg" alt="Hotel Logo" style="display:none;" />
+        </div>
+        <div class="brand-text">
+          <h1 id="brandNameDisplay">Paarth Grand</h1>
+          <p id="brandTaglineDisplay">In-Room Dining &amp; Restaurant Menu</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill" id="roomBadge"><span class="label-hide-sm">Location: </span>Guest</span>
+        <button class="pill sunset-toggle active" id="sunsetToggleBtn" type="button" aria-pressed="true" title="Toggle Sunset Scroll">Sunset</button>
+        <button class="pill" id="themeToggleBtn" type="button" title="Toggle Day / Night Theme">&#127769; <span class="label-hide-sm" id="themeLabel">Night</span></button>
+        <a class="pill gold" id="reviewLink" href="#" target="_blank" rel="noopener">&#9733; <span class="label-hide-sm">Review</span></a>
+        <button class="pill hidden" id="adminBtn" type="button">Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner" id="heroBanner">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">Curated Pure Veg Hospitality</div>
+        <h2 class="hero-title">Artisanal Dining, Delivered Warm</h2>
+        <p class="hero-sub">Freshly prepared North Indian classics, comforting breakfasts, crisp starters, and signature thalis served straight to your room or table.</p>
+      </div>
+      <div class="hero-chips">
+        <span class="hero-chip">100% Pure Veg</span>
+        <span class="hero-chip">Made to Order</span>
+        <span class="hero-chip">5% GST Included</span>
+      </div>
+    </section>
+
+    <section class="status-strip">
+      <div class="info-card">
+        <div class="info-label">Guest Wi-Fi</div>
+        <div class="info-value">
+          <span id="wifiSsidDisplay">PaarthGrand_Guest</span>
+          <button class="mini-btn" type="button" id="copyWifiBtn">Copy</button>
+        </div>
+        <div class="info-sub">Password: <strong id="wifiPassDisplay">welcome123</strong></div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Extensions &amp; Check-Out</div>
+        <div class="info-value" id="extensionsDisplay">Front Desk: 100 &middot; Kitchen: 205</div>
+        <div class="info-sub" id="checkoutDisplay">Check-out: 11:00 AM</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Ordering Status</div>
+        <div class="info-value">
+          <span id="geoStatusDisplay">Ready to verify</span>
+          <button class="mini-btn" type="button" id="retryGeoBtn">Check GPS</button>
+        </div>
+        <div class="info-sub" id="syncStatusDisplay">Syncing menu config...</div>
+      </div>
+    </section>
+
+    <div class="controls-bar">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+        <input class="search-input" id="searchInput" type="search" placeholder="Search dishes, paneer, biryani, chai..." />
+      </div>
+      <button class="btn" type="button" id="clearCartBtn">Clear Cart</button>
+    </div>
+
+    <div class="cat-tabs" id="catTabs"></div>
+    <div id="menuContainer"></div>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-inner">
+      <div class="cart-summary" id="openDrawerSummary">
+        <strong id="cartTotalText">0 items &middot; &#8377;0 (incl. 5% GST)</strong>
+        <span id="cartHintText">Tap to review order &amp; special instructions</span>
+      </div>
+      <button class="wa-btn" id="reviewOrderBtn" type="button" disabled>Review Order</button>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="orderDrawer" aria-hidden="true">
+    <div class="drawer">
+      <div class="drawer-handle"></div>
+      <div class="drawer-head">
+        <h2>Your Order</h2>
+        <button class="close-btn" id="closeDrawerBtn" type="button">Close</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;" id="drawerLocationLine">Location: Guest View</div>
+      <div id="drawerItems"></div>
+      <div class="drawer-totals">
+        <div class="drawer-row"><span>Subtotal</span><span id="drawerSubtotal">&#8377;0</span></div>
+        <div class="drawer-row"><span>GST (5%)</span><span id="drawerGst">&#8377;0</span></div>
+        <div class="drawer-row grand"><span>Total Payable</span><span id="drawerGrand">&#8377;0</span></div>
+      </div>
+      <label for="orderNotes" style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-bottom:6px;">Special Cooking Instructions</label>
+      <textarea class="notes-input" id="orderNotes" placeholder="e.g., Less spicy, no onion/garlic, extra chutney..."></textarea>
+      <button class="wa-btn" id="sendWhatsappBtn" type="button" style="width:100%;padding:14px;">Send Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Admin Controls</h2>
+        <button class="close-btn" id="closeAdminBtn" type="button">Close</button>
+      </div>
+      <div id="pinGate">
+        <div class="admin-grid">
+          <div class="field">
+            <label for="pinInput">Enter Admin PIN</label>
+            <input id="pinInput" type="password" placeholder="Default: 1234" />
+          </div>
+        </div>
+        <button class="btn primary" id="unlockAdminBtn" type="button">Unlock Admin</button>
+      </div>
+      <div id="adminPanel" style="display:none;">
+        <h3 style="margin:0 0 10px;">Hotel Name &amp; Branding</h3>
+        <div class="admin-grid">
+          <div class="field">
+            <label for="hotelPresetSelect">Quick Hotel Name Preset</label>
+            <select id="hotelPresetSelect">
+              <option value="">-- Custom Name --</option>
+              <option value="Paarth Grand">Paarth Grand</option>
+              <option value="Paarth Grand Residency">Paarth Grand Residency</option>
+              <option value="Paarth Grand Suites &amp; Dining">Paarth Grand Suites &amp; Dining</option>
+              <option value="PG Bliss Cafe &amp; Stay">PG Bliss Cafe &amp; Stay</option>
+            </select>
+          </div>
+          <div class="field"><label for="brandNameInput">Hotel Name</label><input id="brandNameInput" type="text" /></div>
+          <div class="field"><label for="brandTaglineInput">Tagline</label><input id="brandTaglineInput" type="text" /></div>
+          <div class="field"><label for="logoUrlInput">Logo URL</label><input id="logoUrlInput" type="text" /></div>
+          <div class="field"><label for="logoFileInput">Upload Logo File</label><input id="logoFileInput" type="file" accept="image/*" /></div>
+        </div>
+        <h3 style="margin:16px 0 10px;">Guest Info, PIN &amp; Visibility</h3>
+        <div class="admin-grid">
+          <div class="field"><label for="wifiSsidInput">Wi-Fi SSID</label><input id="wifiSsidInput" type="text" /></div>
+          <div class="field"><label for="wifiPassInput">Wi-Fi Password</label><input id="wifiPassInput" type="text" /></div>
+          <div class="field"><label for="extensionsInput">Extensions</label><input id="extensionsInput" type="text" /></div>
+          <div class="field"><label for="checkoutInput">Check-Out Timing</label><input id="checkoutInput" type="text" /></div>
+          <div class="field"><label for="reviewUrlInput">Google Review URL</label><input id="reviewUrlInput" type="url" /></div>
+          <div class="field"><label for="adminPinInput">New Admin PIN</label><input id="adminPinInput" type="text" /></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+          <button class="btn primary" id="saveAdminBtn" type="button">Save &amp; Sync to Cloud</button>
+          <button class="btn" id="hideAdminToggleBtn" type="button">Hide Admin Button Now</button>
+          <button class="btn" id="exportJsonBtn" type="button">Export JSON</button>
+          <button class="btn danger" id="resetFactoryBtn" type="button">Factory Reset</button>
+        </div>
+        <h3 style="margin:16px 0 8px;">Menu Items, Prices &amp; Availability</h3>
+        <div id="adminItemsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CONFIG_API_URL = "/api/config";
+    const WHATSAPP_NUMBER = "919557085656";
+    const HOTEL_LAT = 29.989292;
+    const HOTEL_LNG = 78.188449;
+    const MAX_RADIUS_METERS = 120;
+
+    const LOCATIONS = {
+      "r101_a7b3v": "Room 101",
+      "r102_b8c4w": "Room 102",
+      "r103_c9d5x": "Room 103",
+      "t1_x1y2z": "Table 1",
+      "t2_m3n4o": "Table 2"
+    };
+
+    const DISH_META = {
+      "bev-1": { desc: "Freshly brewed Assam tea infused with crushed cardamom & ginger.", diet: "Mild", jain: true },
+      "bev-4": { desc: "Chilled espresso blended creamy with vanilla & chocolate swirl.", diet: "Mild", jain: true },
+      "bev-6": { desc: "Thick, hand-churned Punjabi yogurt lassi served chilled.", diet: "Mild", jain: true },
+      "brk-5": { desc: "Slow-simmered Amritsari chickpeas with fluffy golden bhature.", diet: "Spicy", jain: false },
+      "str-1": { desc: "Char-grilled cottage cheese marinated in smoky tandoori spices.", diet: "Spicy", jain: true },
+      "str-2": { desc: "Melt-in-mouth paneer glazed in rich cream, cashew & mild spice.", diet: "Mild", jain: true },
+      "str-4": { desc: "Wok-tossed crispy potatoes in sweet, tangy red chilli glaze.", diet: "Spicy", jain: false },
+      "main-1": { desc: "Slow-cooked black lentils simmered overnight with butter & cream.", diet: "Mild", jain: false },
+      "main-8": { desc: "Robust North Indian chickpea curry in tangy tomato-onion gravy.", diet: "Spicy", jain: false },
+      "pan-1": { desc: "Cottage cheese cubes in silky tomato-butter-cashew makhani gravy.", diet: "Mild", jain: true },
+      "pan-2": { desc: "Paneer tossed with bell peppers & freshly pounded kadai spices.", diet: "Spicy", jain: true },
+      "ric-5": { desc: "Fragrant layered basmati rice steamed with whole spices & raita.", diet: "Spicy", jain: false },
+      "des-1": { desc: "Warm golden khoya dumplings soaked in rose-cardamom syrup.", diet: "Mild", jain: true }
+    };
+
+    const DEFAULT_ITEMS = [
+      { id: "bev-1", cat: "Beverages", name: "Masala Chai", price: 60, window: "00:00-23:59", active: true },
+      { id: "bev-2", cat: "Beverages", name: "Ginger Tulsi Tea", price: 65, window: "00:00-23:59", active: true },
+      { id: "bev-3", cat: "Beverages", name: "Filter Coffee", price: 80, window: "00:00-23:59", active: true },
+      { id: "bev-4", cat: "Beverages", name: "Cold Coffee", price: 130, window: "00:00-23:59", active: true },
+      { id: "bev-5", cat: "Beverages", name: "Fresh Lime Soda (Sweet / Salted)", price: 90, window: "00:00-23:59", active: true },
+      { id: "bev-6", cat: "Beverages", name: "Sweet / Salted Lassi", price: 110, window: "09:00-23:00", active: true },
+      { id: "bev-7", cat: "Beverages", name: "Mango / Strawberry Shake", price: 150, window: "10:00-23:00", active: true },
+      { id: "bev-8", cat: "Beverages", name: "Hot Chocolate", price: 140, window: "00:00-23:59", active: true },
+      { id: "bev-9", cat: "Beverages", name: "Mineral Water (1 Ltr)", price: 30, window: "00:00-23:59", active: true },
+
+      { id: "brk-1", cat: "Breakfast", name: "Aloo Paratha with Curd & Pickle", price: 180, window: "07:00-11:30", active: true },
+      { id: "brk-2", cat: "Breakfast", name: "Paneer Paratha with Curd", price: 210, window: "07:00-11:30", active: true },
+      { id: "brk-3", cat: "Breakfast", name: "Gobi Paratha with Butter", price: 190, window: "07:00-11:30", active: true },
+      { id: "brk-4", cat: "Breakfast", name: "Poori Bhaji (4 pcs)", price: 170, window: "07:00-11:30", active: true },
+      { id: "brk-5", cat: "Breakfast", name: "Chole Bhature (2 pcs)", price: 210, window: "07:30-12:00", active: true },
+      { id: "brk-6", cat: "Breakfast", name: "Indori Poha", price: 140, window: "07:00-11:30", active: true },
+      { id: "brk-7", cat: "Breakfast", name: "Butter Toast with Jam (4 pcs)", price: 110, window: "07:00-11:30", active: true },
+      { id: "brk-8", cat: "Breakfast", name: "Plain Dosa with Sambar & Chutney", price: 160, window: "07:30-11:30", active: true },
+      { id: "brk-9", cat: "Breakfast", name: "Masala Dosa with Sambar & Chutney", price: 190, window: "07:30-11:30", active: true },
+
+      { id: "snk-1", cat: "Quick Bites & Snacks", name: "Crispy Veg Pakora", price: 160, window: "11:00-23:00", active: true },
+      { id: "snk-2", cat: "Quick Bites & Snacks", name: "Paneer Pakora", price: 210, window: "11:00-23:00", active: true },
+      { id: "snk-3", cat: "Quick Bites & Snacks", name: "French Fries (Salted / Peri Peri)", price: 150, window: "11:00-23:30", active: true },
+      { id: "snk-4", cat: "Quick Bites & Snacks", name: "Veg Grilled Sandwich", price: 170, window: "10:00-23:00", active: true },
+      { id: "snk-5", cat: "Quick Bites & Snacks", name: "Cheese Corn Sandwich", price: 190, window: "10:00-23:00", active: true },
+      { id: "snk-6", cat: "Quick Bites & Snacks", name: "Masala Maggi", price: 110, window: "00:00-23:59", active: true },
+      { id: "snk-7", cat: "Quick Bites & Snacks", name: "Vegetable Maggi", price: 130, window: "00:00-23:59", active: true },
+      { id: "snk-8", cat: "Quick Bites & Snacks", name: "Peanut Masala", price: 120, window: "11:00-23:00", active: true },
+
+      { id: "str-1", cat: "Starters", name: "Paneer Tikka", price: 290, window: "12:00-23:00", active: true },
+      { id: "str-2", cat: "Starters", name: "Malai Paneer Tikka", price: 310, window: "12:00-23:00", active: true },
+      { id: "str-3", cat: "Starters", name: "Hara Bhara Kabab", price: 240, window: "12:00-23:00", active: true },
+      { id: "str-4", cat: "Starters", name: "Crispy Chilli Potato", price: 220, window: "12:00-23:00", active: true },
+      { id: "str-5", cat: "Starters", name: "Honey Chilli Potato", price: 240, window: "12:00-23:00", active: true },
+      { id: "str-6", cat: "Starters", name: "Chilli Paneer (Dry / Gravy)", price: 290, window: "12:00-23:00", active: true },
+      { id: "str-7", cat: "Starters", name: "Veg Manchurian (Dry / Gravy)", price: 250, window: "12:00-23:00", active: true },
+      { id: "str-8", cat: "Starters", name: "Veg Spring Rolls", price: 210, window: "12:00-23:00", active: true },
+
+      { id: "main-1", cat: "Main Course - Dal & Vegetables", name: "Dal Makhani", price: 280, window: "12:00-23:30", active: true },
+      { id: "main-2", cat: "Main Course - Dal & Vegetables", name: "Dal Tadka (Yellow)", price: 230, window: "12:00-23:30", active: true },
+      { id: "main-3", cat: "Main Course - Dal & Vegetables", name: "Dal Fry", price: 210, window: "12:00-23:30", active: true },
+      { id: "main-4", cat: "Main Course - Dal & Vegetables", name: "Mix Veg Curry", price: 260, window: "12:00-23:30", active: true },
+      { id: "main-5", cat: "Main Course - Dal & Vegetables", name: "Jeera Aloo", price: 210, window: "12:00-23:30", active: true },
+      { id: "main-6", cat: "Main Course - Dal & Vegetables", name: "Aloo Gobi Masala", price: 230, window: "12:00-23:30", active: true },
+      { id: "main-7", cat: "Main Course - Dal & Vegetables", name: "Bhindi Masala", price: 240, window: "12:00-23:30", active: true },
+      { id: "main-8", cat: "Main Course - Dal & Vegetables", name: "Chana Masala", price: 240, window: "12:00-23:30", active: true },
+
+      { id: "pan-1", cat: "Paneer Specialties", name: "Paneer Butter Masala", price: 320, window: "12:00-23:30", active: true },
+      { id: "pan-2", cat: "Paneer Specialties", name: "Kadai Paneer", price: 310, window: "12:00-23:30", active: true },
+      { id: "pan-3", cat: "Paneer Specialties", name: "Shahi Paneer", price: 320, window: "12:00-23:30", active: true },
+      { id: "pan-4", cat: "Paneer Specialties", name: "Matar Paneer", price: 290, window: "12:00-23:30", active: true },
+      { id: "pan-5", cat: "Paneer Specialties", name: "Palak Paneer", price: 300, window: "12:00-23:30", active: true },
+      { id: "pan-6", cat: "Paneer Specialties", name: "Paneer Lababdar", price: 330, window: "12:00-23:30", active: true },
+      { id: "pan-7", cat: "Paneer Specialties", name: "Paneer Bhurji", price: 310, window: "12:00-23:30", active: true },
+
+      { id: "ric-1", cat: "Rice & Biryani", name: "Steamed Basmati Rice", price: 160, window: "12:00-23:30", active: true },
+      { id: "ric-2", cat: "Rice & Biryani", name: "Jeera Rice", price: 190, window: "12:00-23:30", active: true },
+      { id: "ric-3", cat: "Rice & Biryani", name: "Veg Pulao", price: 220, window: "12:00-23:30", active: true },
+      { id: "ric-4", cat: "Rice & Biryani", name: "Peas Pulao", price: 210, window: "12:00-23:30", active: true },
+      { id: "ric-5", cat: "Rice & Biryani", name: "Hyderabadi Veg Biryani", price: 310, window: "12:00-23:30", active: true },
+      { id: "ric-6", cat: "Rice & Biryani", name: "Paneer Dum Biryani", price: 340, window: "12:00-23:30", active: true },
+      { id: "ric-7", cat: "Rice & Biryani", name: "Veg Fried Rice", price: 240, window: "12:00-23:30", active: true },
+
+      { id: "brd-1", cat: "Breads", name: "Tandoori Roti (Plain)", price: 30, window: "12:00-23:30", active: true },
+      { id: "brd-2", cat: "Breads", name: "Tandoori Roti (Butter)", price: 35, window: "12:00-23:30", active: true },
+      { id: "brd-3", cat: "Breads", name: "Tawa Roti (Butter)", price: 30, window: "07:00-23:30", active: true },
+      { id: "brd-4", cat: "Breads", name: "Plain Naan", price: 50, window: "12:00-23:30", active: true },
+      { id: "brd-5", cat: "Breads", name: "Butter Naan", price: 65, window: "12:00-23:30", active: true },
+      { id: "brd-6", cat: "Breads", name: "Garlic Naan", price: 80, window: "12:00-23:30", active: true },
+      { id: "brd-7", cat: "Breads", name: "Laccha Paratha", price: 70, window: "12:00-23:30", active: true },
+      { id: "brd-8", cat: "Breads", name: "Missi Roti", price: 60, window: "12:00-23:30", active: true },
+
+      { id: "des-1", cat: "Desserts & Thali", name: "Gulab Jamun (2 pcs)", price: 120, window: "11:00-23:30", active: true },
+      { id: "des-2", cat: "Desserts & Thali", name: "Ice Cream (Vanilla / Chocolate)", price: 110, window: "11:00-23:30", active: true },
+      { id: "des-3", cat: "Desserts & Thali", name: "Paarth Grand Special Veg Thali", price: 390, window: "12:00-23:00", active: true },
+      { id: "des-4", cat: "Desserts & Thali", name: "Deluxe Veg Thali", price: 320, window: "12:00-23:00", active: true },
+      { id: "des-5", cat: "Desserts & Thali", name: "Mini Veg Meal Box", price: 240, window: "12:00-23:00", active: true }
+    ];
+
+    const DEFAULT_CONFIG = {
+      pin: "1234",
+      branding: { name: "Paarth Grand", tagline: "In-Room Dining & Restaurant Menu", logoUrl: "" },
+      wifi: { ssid: "PaarthGrand_Guest", pass: "welcome123" },
+      extensions: "Front Desk: 100 · Kitchen: 205",
+      checkout: "Check-out: 11:00 AM",
+      reviewUrl: "https://g.page/r/review",
+      items: DEFAULT_ITEMS
+    };
+
+    const $ = id => document.getElementById(id);
+    const cloneConfig = obj => JSON.parse(JSON.stringify(obj));
+    const safeGet = (store, key) => { try { return store.getItem(key); } catch (_) { return null; } };
+    const safeSet = (store, key, val) => { try { store.setItem(key, val); } catch (_) {} };
+    const safeRemove = (store, key) => { try { store.removeItem(key); } catch (_) {} };
+
+    let config = cloneConfig(DEFAULT_CONFIG);
+    let cart = {};
+    let activeCategory = "All";
+    let searchQuery = "";
+    let adminUnlocked = false;
+    let adminVisible = false;
+    let tapCount = 0;
+    let tapTimer = null;
+    let isWithinRadius = false;
+    let sunsetScrollEnabled = true;
+    let sunsetRafId = null;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const qrToken = urlParams.get("token") || "";
+    const locInfo = LOCATIONS[qrToken]
+      ? { valid: true, token: qrToken, label: LOCATIONS[qrToken] }
+      : { valid: false, token: qrToken, label: "Guest View (Scan Room/Table QR)" };
+
+    function isWithinWindow(win) {
+      if (!win || !win.includes("-")) return true;
+      const [start, end] = win.split("-");
+      const [sh, sm] = start.split(":").map(Number);
+      const [eh, em] = end.split(":").map(Number);
+      if ([sh, sm, eh, em].some(Number.isNaN)) return true;
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const startMins = sh * 60 + sm;
+      const endMins = eh * 60 + em;
+      return startMins <= endMins
+        ? mins >= startMins && mins <= endMins
+        : mins >= startMins || mins <= endMins;
+    }
+
+    function scheduleSunsetScrollUpdate() {
+      if (sunsetRafId) return;
+      sunsetRafId = requestAnimationFrame(() => {
+        sunsetRafId = null;
+        const p = computeScrollProgress();
+        updateSunsetScrollVars(p);
+        const topbar = $("topbar");
+        if (topbar) topbar.classList.toggle("scrolled", (window.scrollY || 0) > 28);
+      });
+    }
+
+    window.addEventListener("scroll", scheduleSunsetScrollUpdate, { passive: true });
+    window.addEventListener("resize", scheduleSunsetScrollUpdate, { passive: true });
+
+    const sunsetToggleBtn = $("sunsetToggleBtn");
+    if (sunsetToggleBtn) {
+      sunsetToggleBtn.addEventListener("click", () => {
+        sunsetScrollEnabled = !sunsetScrollEnabled;
+        document.documentElement.setAttribute("data-sunset", sunsetScrollEnabled ? "on" : "off");
+        sunsetToggleBtn.setAttribute("aria-pressed", String(sunsetScrollEnabled));
+        sunsetToggleBtn.classList.toggle("active", sunsetScrollEnabled);
+        sunsetToggleBtn.classList.toggle("paused", !sunsetScrollEnabled);
+        scheduleSunsetScrollUpdate();
+        showToast(sunsetScrollEnabled ? "Sunset Scroll enabled" : "Sunset Scroll paused");
+      });
+    }
+
+    function checkAdminVisibility() {
+      adminVisible = safeGet(window.sessionStorage, "pg_admin_visible") === "1";
+      const btn = $("adminBtn");
+      if (btn) btn.classList.toggle("hidden", !adminVisible);
+    }
+
+    function revealAdminButton() {
+      adminVisible = true;
+      safeSet(window.sessionStorage, "pg_admin_visible", "1");
+      const btn = $("adminBtn");
+      if (btn) btn.classList.remove("hidden");
+      showToast("Admin button revealed");
+    }
+
+    function hideAdminButton() {
+      adminVisible = false;
+      adminUnlocked = false;
+      safeRemove(window.sessionStorage, "pg_admin_visible");
+      const btn = $("adminBtn");
+      if (btn) btn.classList.add("hidden");
+      const modal = $("adminModal");
+      if (modal) modal.classList.remove("open");
+      showToast("Admin button hidden");
+    }
+
+    async function loadRemoteConfig() {
+      const status = $("syncStatusDisplay");
+      const cached = safeGet(window.localStorage, "pg_menu_config");
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          if (parsed && Array.isArray(parsed.items)) {
+            config = Object.assign(cloneConfig(DEFAULT_CONFIG), parsed);
+            renderAll();
+          }
+        } catch (_) {}
+      }
+      try {
+        const res = await fetch(CONFIG_API_URL, { cache: "no-store" });
+        if (res.ok) {
+          const remote = await res.json();
+          if (remote && Array.isArray(remote.items)) {
+            config = Object.assign(cloneConfig(DEFAULT_CONFIG), remote);
+            safeSet(window.localStorage, "pg_menu_config", JSON.stringify(config));
+            renderAll();
+            if (status) status.textContent = "Cloud menu synced";
+            return;
+          }
+        }
+      } catch (_) {}
+      if (status) status.textContent = "Local menu active";
+    }
+
+    function showToast(msg) {
+      const t = $("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function applyTheme(theme) {
+      const next = theme === "dark" ? "dark" : "light";
+      document.documentElement.dataset.theme = next;
+      safeSet(window.localStorage, "pg_theme", next);
+      const label = $("themeLabel");
+      if (label) label.textContent = next === "dark" ? "Day" : "Night";
+    }
+
+    async function saveConfig() {
+      safeSet(window.localStorage, "pg_menu_config", JSON.stringify(config));
+      try {
+        const res = await fetch(CONFIG_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(config)
+        });
+        if (res.ok) {
+          showToast("Saved & synced to cloud");
+          const status = $("syncStatusDisplay");
+          if (status) status.textContent = "Cloud menu synced";
+          return;
+        }
+        const errText = await res.text().catch(() => "");
+        showToast(`Saved locally (${res.status}) ${errText.slice(0, 60)}`);
+        return;
+      } catch (err) {
+        showToast(`Saved locally (network error)`);
+      }
+    }
+    applyTheme(safeGet(window.localStorage, "pg_theme") || "light");
+    $("themeToggleBtn").addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      showToast(next === "dark" ? "Night theme enabled" : "Day theme enabled");
+    });
+
+    function computeScrollProgress() {
+      const doc = document.documentElement;
+      const body = document.body;
+      const scrollY = window.scrollY || window.pageYOffset || doc.scrollTop || (body ? body.scrollTop : 0) || 0;
+      const docHeight = Math.max(doc.scrollHeight || 0, body ? body.scrollHeight || 0 : 0);
+      const maxScroll = Math.max(1, docHeight - (window.innerHeight || doc.clientHeight || 1));
+      return Math.min(1, Math.max(0, scrollY / maxScroll));
+    }
+
+    function updateSunsetScrollVars(progress) {
+      const clamped = Math.max(0, Math.min(1, progress));
+      const root = document.documentElement;
+      const active = sunsetScrollEnabled && root.getAttribute("data-sunset") !== "off";
+      const effective = active ? clamped : 0;
+      root.style.setProperty("--scroll-t", effective.toFixed(4));
+      root.style.setProperty("--sunset-p", effective.toFixed(4));
+      const overlay = $("sunsetOverlay");
+      if (overlay) {
+        overlay.style.setProperty("--sunset-p", effective.toFixed(4));
+        overlay.style.opacity = active ? (0.04 + Math.pow(effective, 0.82) * 0.72).toFixed(4) : "0";
+      }
+      // Continuous scroll-linked 3D parallax on hero banner & ambient orbs
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion) {
+        const hero = $("heroBanner");
+        if (hero && !hero.classList.contains("is-tilting")) {
+          const heroTiltX = Math.min(6, clamped * 14);
+          const heroShiftY = clamped * -18;
+          hero.style.transform = `perspective(1000px) translate3d(0, ${heroShiftY.toFixed(1)}px, 0) rotateX(${heroTiltX.toFixed(2)}deg)`;
+        }
+        const orbs = document.querySelectorAll(".orb");
+        if (orbs[0]) orbs[0].style.transform = `translate3d(0, ${(clamped * 90).toFixed(1)}px, 0)`;
+        if (orbs[1]) orbs[1].style.transform = `translate3d(${(clamped * -30).toFixed(1)}px, ${(clamped * -70).toFixed(1)}px, 0)`;
+        if (orbs[2]) orbs[2].style.transform = `translate3d(${(clamped * 24).toFixed(1)}px, ${(clamped * -55).toFixed(1)}px, 0)`;
+      }
+    }
+    const revealObserver = typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.classList.add("in-view");
+              revealObserver.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -18px 0px" })
+      : { observe: el => el.classList.add("in-view") };
+
+    function attachTilt(el, maxDeg) {
+      if (!el || el.dataset.tiltReady) return;
+      el.dataset.tiltReady = "1";
+      const applyAtPoint = (clientX, clientY) => {
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const px = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+        const py = Math.min(1, Math.max(0, (clientY - r.top) / r.height));
+        el.classList.add("is-tilting");
+        el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+        el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+        el.style.setProperty("--hx", `${(px * 100).toFixed(1)}%`);
+        el.style.setProperty("--hy", `${(py * 100).toFixed(1)}%`);
+        el.style.transform = `perspective(900px) rotateX(${((0.5 - py) * maxDeg * 2).toFixed(2)}deg) rotateY(${((px - 0.5) * maxDeg * 2).toFixed(2)}deg) translateY(-3px) scale(1.01)`;
+      };
+      const resetTilt = () => {
+        el.classList.remove("is-tilting");
+        el.style.transform = "";
+      };
+
+      el.addEventListener("pointermove", e => {
+        applyAtPoint(e.clientX, e.clientY);
+      }, { passive: true });
+      el.addEventListener("pointerleave", resetTilt);
+      el.addEventListener("pointercancel", resetTilt);
+
+      el.addEventListener("touchstart", e => {
+        const t = e.touches && e.touches[0];
+        if (t) applyAtPoint(t.clientX, t.clientY);
+      }, { passive: true });
+      el.addEventListener("touchmove", e => {
+        const t = e.touches && e.touches[0];
+        if (t) applyAtPoint(t.clientX, t.clientY);
+      }, { passive: true });
+      el.addEventListener("touchend", resetTilt, { passive: true });
+      el.addEventListener("touchcancel", resetTilt, { passive: true });
+    }
+
+    function distanceMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function initGeolocation() {
+      const el = $("geoStatusDisplay");
+      if (!navigator.geolocation) { el.textContent = "GPS unavailable"; return; }
+      el.textContent = "Checking GPS...";
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const d = distanceMeters(pos.coords.latitude, pos.coords.longitude, HOTEL_LAT, HOTEL_LNG);
+          isWithinRadius = d <= MAX_RADIUS_METERS;
+          el.textContent = isWithinRadius ? "Verified on property" : `Outside radius (${Math.round(d)}m)`;
+          updateCartBar();
+        },
+        () => { el.textContent = "GPS permission needed"; updateCartBar(); },
+        { enableHighAccuracy: true, timeout: 7000 }
+      );
+    }
+
+    function renderBrand() {
+      const name = config.branding.name || "Paarth Grand";
+      document.title = `${name} — Menu & Room Service`;
+      $("brandNameDisplay").textContent = name;
+      $("brandTaglineDisplay").textContent = config.branding.tagline || "In-Room Dining & Restaurant Menu";
+      $("brandMonogram").textContent = name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "PG";
+      const img = $("brandLogoImg");
+      const mono = $("brandMonogram");
+      if (config.branding.logoUrl) { img.src = config.branding.logoUrl; img.style.display = "block"; mono.style.display = "none"; }
+      else { img.style.display = "none"; mono.style.display = "inline"; }
+      $("roomBadge").innerHTML = locInfo.valid ? `<span class="label-hide-sm">Ordering: </span>${locInfo.label}` : `<span class="label-hide-sm">Location: </span>Scan QR`;
+      $("drawerLocationLine").textContent = `Ordering for: ${locInfo.label}`;
+      $("wifiSsidDisplay").textContent = config.wifi.ssid;
+      $("wifiPassDisplay").textContent = config.wifi.pass;
+      $("extensionsDisplay").textContent = config.extensions;
+      $("checkoutDisplay").textContent = config.checkout;
+      $("reviewLink").href = config.reviewUrl || "#";
+    }
+
+    function renderCategories() {
+      const cats = ["All", ...new Set(config.items.map(i => i.cat))];
+      const tabs = $("catTabs");
+      tabs.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-tab" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => { activeCategory = cat; renderCategories(); renderMenu(); };
+        tabs.appendChild(btn);
+      });
+    }
+
+    function renderMenu() {
+      const container = $("menuContainer");
+      const filtered = config.items.filter(item => {
+        const matchCat = activeCategory === "All" || item.cat === activeCategory;
+        const meta = DISH_META[item.id];
+        const desc = meta ? meta.desc.toLowerCase() : "";
+        const matchQ = !searchQuery || item.name.toLowerCase().includes(searchQuery) || item.cat.toLowerCase().includes(searchQuery) || desc.includes(searchQuery);
+        return matchCat && matchQ;
+      });
+
+      const grouped = filtered.reduce((acc, item) => ((acc[item.cat] = acc[item.cat] || []).push(item), acc), {});
+      container.innerHTML = "";
+      if (!Object.keys(grouped).length) {
+        container.innerHTML = `<div style="text-align:center;padding:42px 16px;color:var(--muted);">No dishes match your search.</div>`;
+        return;
+      }
+
+      Object.entries(grouped).forEach(([cat, items]) => {
+        const sec = document.createElement("section");
+        sec.className = "category-section";
+        sec.innerHTML = `<h2 class="category-title"><span>${cat}</span><span class="category-count">${items.length} items</span></h2>`;
+        const grid = document.createElement("div");
+        grid.className = "menu-grid";
+
+        items.forEach(item => {
+          const available = item.active && isWithinWindow(item.window);
+          const qty = cart[item.id] || 0;
+          const meta = DISH_META[item.id];
+          const desc = (meta && meta.desc) || "Prepared fresh to order from our pure veg kitchen.";
+          let badges = `<span class="veg-icon" title="Pure Vegetarian"></span>`;
+          if (meta?.diet === "Spicy") badges += `<span class="tag tag-spicy">Spicy</span>`;
+          if (meta?.diet === "Mild") badges += `<span class="tag tag-mild">Mild</span>`;
+          if (meta?.jain) badges += `<span class="tag tag-jain">Jain Option</span>`;
+          if (!available) badges += `<span class="tag tag-off">Unavailable</span>`;
+
+          const card = document.createElement("div");
+          card.className = "dish-card" + (available ? "" : " unavailable");
+          card.innerHTML = `
+            <div class="dish-info">
+              <div class="dish-badges">${badges}</div>
+              <div class="dish-name">${item.name}</div>
+              <div class="dish-desc">${desc}</div>
+              <div class="dish-bottom">
+                <span class="dish-price">&#8377;${item.price}</span>
+                <span class="dish-meta">${item.window}</span>
+              </div>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn minus-btn ${qty <= 0 ? "is-zero" : ""}" type="button" ${qty <= 0 ? "disabled" : ""} data-dec="${item.id}">&minus;</button>
+              <span class="qty-val">${qty}</span>
+              <button class="qty-btn plus-btn" type="button" ${!available ? "disabled" : ""} data-inc="${item.id}">+</button>
+            </div>
+          `;
+          grid.appendChild(card);
+          revealObserver.observe(card);
+          attachTilt(card, 5.5);
+        });
+        sec.appendChild(grid);
+        container.appendChild(sec);
+      });
+
+      container.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => {
+        const id = b.getAttribute("data-inc");
+        cart[id] = (cart[id] || 0) + 1;
+        renderMenu(); updateCartBar();
+      });
+      container.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => {
+        const id = b.getAttribute("data-dec");
+        cart[id] = Math.max(0, (cart[id] || 0) - 1);
+        if (!cart[id]) delete cart[id];
+        renderMenu(); updateCartBar();
+      });
+      scheduleSunsetScrollUpdate();
+    }
+
+    function getCartTotals() {
+      let count = 0, subtotal = 0;
+      const lines = [];
+      config.items.forEach(item => {
+        const q = cart[item.id] || 0;
+        if (q > 0) { count += q; subtotal += item.price * q; lines.push({ item, q }); }
+      });
+      const gst = Math.round(subtotal * 0.05);
+      return { count, subtotal, gst, total: subtotal + gst, lines };
+    }
+
+    function updateCartBar() {
+      const { count, total } = getCartTotals();
+      $("cartTotalText").textContent = `${count} items · ₹${total} (incl. 5% GST)`;
+      $("reviewOrderBtn").disabled = count === 0;
+      $("cartHintText").textContent = count > 0 ? "Tap to review order & add cooking notes" : "Add dishes to start your room/table order";
+    }
+
+    function openOrderDrawer() {
+      const { count, subtotal, gst, total, lines } = getCartTotals();
+      if (!count) return;
+      $("drawerItems").innerHTML = lines.map(({ item, q }) => `
+        <div class="drawer-item">
+          <div><strong>${q}× ${item.name}</strong><div style="font-size:11.5px;color:var(--muted);">₹${item.price} each</div></div>
+          <strong>₹${item.price * q}</strong>
+        </div>
+      `).join("");
+      $("drawerSubtotal").textContent = `₹${subtotal}`;
+      $("drawerGst").textContent = `₹${gst}`;
+      $("drawerGrand").textContent = `₹${total}`;
+      const sendBtn = $("sendWhatsappBtn");
+      sendBtn.disabled = !(locInfo.valid && isWithinRadius);
+      sendBtn.textContent = !locInfo.valid ? "Scan Valid Room/Table QR to Order" : (!isWithinRadius ? "Check GPS Inside Hotel Radius to Order" : "Send Order on WhatsApp");
+      $("orderDrawer").classList.add("open");
+    }
+
+    function populateAdminFields() {
+      $("hotelPresetSelect").value = "";
+      $("brandNameInput").value = config.branding.name;
+      $("brandTaglineInput").value = config.branding.tagline;
+      $("logoUrlInput").value = config.branding.logoUrl || "";
+      $("wifiSsidInput").value = config.wifi.ssid;
+      $("wifiPassInput").value = config.wifi.pass;
+      $("extensionsInput").value = config.extensions;
+      $("checkoutInput").value = config.checkout;
+      $("reviewUrlInput").value = config.reviewUrl;
+      $("adminPinInput").value = config.pin;
+      const list = $("adminItemsList");
+      list.innerHTML = "";
+      config.items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "admin-item-row";
+        row.innerHTML = `
+          <div><strong>${item.name}</strong><div style="font-size:11px;color:var(--muted);">${item.cat}</div></div>
+          <input type="number" value="${item.price}" data-price="${idx}" />
+          <input type="text" value="${item.window}" data-window="${idx}" />
+          <label style="font-size:12px;"><input type="checkbox" ${item.active ? "checked" : ""} data-active="${idx}" /> On</label>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function renderAll() { renderBrand(); renderCategories(); renderMenu(); updateCartBar(); }
+
+    $("brandTrigger").addEventListener("click", () => {
+      tapCount += 1;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 2400);
+      if (tapCount >= 5) { tapCount = 0; revealAdminButton(); }
+    });
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") { e.preventDefault(); revealAdminButton(); }
+    });
+    $("reviewOrderBtn").addEventListener("click", openOrderDrawer);
+    $("openDrawerSummary").addEventListener("click", openOrderDrawer);
+    $("closeDrawerBtn").addEventListener("click", () => $("orderDrawer").classList.remove("open"));
+    $("orderDrawer").addEventListener("click", e => { if (e.target.id === "orderDrawer") $("orderDrawer").classList.remove("open"); });
+
+    $("sendWhatsappBtn").addEventListener("click", () => {
+      const { subtotal, gst, total, lines } = getCartTotals();
+      const notes = $("orderNotes").value.trim();
+      const msg = [`*${config.branding.name} Order*`, `Location: ${locInfo.label}`, ""];
+      lines.forEach(({ item, q }) => msg.push(`${q}× ${item.name} — ₹${item.price * q}`));
+      msg.push("", `Subtotal: ₹${subtotal}`, `GST (5%): ₹${gst}`, `*Total: ₹${total}*`);
+      if (notes) msg.push("", `Instructions: ${notes}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg.join("\n"))}`, "_blank", "noopener");
+      $("orderDrawer").classList.remove("open");
+    });
+
+    $("adminBtn").addEventListener("click", () => {
+      $("adminModal").classList.add("open");
+      $("pinGate").style.display = adminUnlocked ? "none" : "block";
+      $("adminPanel").style.display = adminUnlocked ? "block" : "none";
+      if (adminUnlocked) populateAdminFields();
+    });
+    $("closeAdminBtn").addEventListener("click", () => $("adminModal").classList.remove("open"));
+    $("hideAdminToggleBtn").addEventListener("click", hideAdminButton);
+    $("retryGeoBtn").addEventListener("click", initGeolocation);
+
+    $("unlockAdminBtn").addEventListener("click", () => {
+      if ($("pinInput").value.trim() === String(config.pin)) {
+        adminUnlocked = true; $("pinGate").style.display = "none"; $("adminPanel").style.display = "block"; populateAdminFields();
+      } else { showToast("Incorrect PIN"); }
+    });
+    $("hotelPresetSelect").addEventListener("change", e => { if (e.target.value) $("brandNameInput").value = e.target.value; });
+    $("logoFileInput").addEventListener("change", e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { $("logoUrlInput").value = r.result; showToast("Logo loaded"); };
+      r.readAsDataURL(f);
+    });
+    $("saveAdminBtn").addEventListener("click", async () => {
+      config.branding.name = $("brandNameInput").value.trim() || "Paarth Grand";
+      config.branding.tagline = $("brandTaglineInput").value.trim() || "In-Room Dining & Restaurant Menu";
+      config.branding.logoUrl = $("logoUrlInput").value.trim();
+      config.wifi.ssid = $("wifiSsidInput").value.trim();
+      config.wifi.pass = $("wifiPassInput").value.trim();
+      config.extensions = $("extensionsInput").value.trim();
+      config.checkout = $("checkoutInput").value.trim();
+      config.reviewUrl = $("reviewUrlInput").value.trim();
+      const pin = $("adminPinInput").value.trim();
+      if (pin) config.pin = pin;
+      document.querySelectorAll("[data-price]").forEach(i => { config.items[Number(i.dataset.price)].price = Math.max(0, Number(i.value) || 0); });
+      document.querySelectorAll("[data-window]").forEach(i => { config.items[Number(i.dataset.window)].window = i.value.trim() || "00:00-23:59"; });
+      document.querySelectorAll("[data-active]").forEach(i => { config.items[Number(i.dataset.active)].active = i.checked; });
+      renderAll(); await saveConfig();
+    });
+    $("exportJsonBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(config, null, 2)], { type: "application/json" }));
+      a.download = "paarth-grand-menu-config.json";
+      a.click();
+    });
+    $("resetFactoryBtn").addEventListener("click", async () => { config = cloneConfig(DEFAULT_CONFIG); populateAdminFields(); renderAll(); await saveConfig(); });
+    $("clearCartBtn").addEventListener("click", () => { cart = {}; renderMenu(); updateCartBar(); });
+    $("copyWifiBtn").addEventListener("click", () => {
+      const text = `SSID: ${config.wifi.ssid} | Pass: ${config.wifi.pass}`;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast("Wi-Fi copied");
+    });
+    $("searchInput").addEventListener("input", e => { searchQuery = e.target.value.trim().toLowerCase(); renderMenu(); });
+
+    attachTilt($("heroBanner"), 3.2);
+    document.querySelectorAll(".info-card").forEach(el => attachTilt(el, 4.5));
+
+    try {
+      checkAdminVisibility();
+      renderAll();
+      loadRemoteConfig();
+      initGeolocation();
+      scheduleSunsetScrollUpdate();
+    } catch (err) {
+      console.error("Boot error:", err);
+      showToast("Display recovered with safe defaults");
+    }
+  </script>
+</body>
+</html>
