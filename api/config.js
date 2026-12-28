@@ -9,7 +9,7 @@
 
 const REDIS_KEY = "paarth_grand_menu_config";
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
 
